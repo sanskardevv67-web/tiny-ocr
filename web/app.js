@@ -164,6 +164,10 @@
     el.latency.textContent = "";
   }
 
+  function fmtProb(p) {
+    return p >= 0.001 ? (p * 100).toFixed(1) + "%" : "<0.1%";
+  }
+
   function predict() {
     const x = toInput();
     if (!x) {
@@ -181,7 +185,7 @@
 
     el.topGlyph.textContent = CLASSES[best].glyph;
     el.topName.textContent = CLASSES[best].name;
-    el.topConf.textContent = (probs[best] * 100).toFixed(1) + "% confidence";
+    el.topConf.textContent = fmtProb(probs[best]) + " confidence";
     el.latency.textContent = ms.toFixed(1) + " ms";
 
     el.list.innerHTML = "";
@@ -198,7 +202,7 @@
 
       const pc = document.createElement("span");
       pc.className = "pc";
-      pc.textContent = (probs[c] * 100).toFixed(1) + "%";
+      pc.textContent = fmtProb(probs[c]);
 
       const bar = document.createElement("span");
       bar.className = "bar";
@@ -278,4 +282,31 @@
   document.getElementById("shuffle").addEventListener("click", buildStrip);
 
   buildStrip();
+
+  /* Warm up so the first displayed latency reflects the network, not JIT
+   * compilation. Use random input: an all-zero tensor skips the dense loops
+   * (they short-circuit on xi === 0) and never gets optimised. */
+  (function warmUp() {
+    const dummy = new Float32Array(32 * 32);
+    for (let i = 0; i < dummy.length; i++) dummy[i] = Math.random();
+    net.forward(MODEL, dummy);
+    net.forward(MODEL, dummy);
+    net.forward(MODEL, dummy);
+  })();
+
+  /* Optional deep link for screenshots and demos:
+   *   ?sample=ga       pre-load the glyph named "ga"
+   *   ?sample=random   pre-load a random sample
+   */
+  const wanted = new URLSearchParams(location.search).get("sample");
+  if (wanted) {
+    const s = wanted === "random"
+      ? SAMPLES[Math.floor(Math.random() * SAMPLES.length)]
+      : SAMPLES.find(function (x) { return x.name === wanted || x.glyph === wanted; });
+    if (s) {
+      const img = new Image();
+      img.onload = function () { drawImageFitted(img, 34); };
+      img.src = s.png;
+    }
+  }
 })();

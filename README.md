@@ -10,9 +10,13 @@ No PyTorch. No TensorFlow. No GPU. Convolution, pooling, softmax cross-entropy a
 | **Classes** | 54 — 11 vowels, 33 consonants, 10 digits |
 | **Accuracy (clean renders)** | 100.00% |
 | **Accuracy (unseen typeface)** | 95.23% |
-| **Inference** | ~2 ms per character on a phone |
+| **Inference** | 1.8 ms in NumPy · ~8 ms in the browser |
 | **Training** | ~13 minutes, CPU only |
 | **Framework** | none |
+
+![The TinyOCR web interface showing a drawn glyph and its top-5 predictions](docs/screenshot.png)
+
+*The browser demo: draw with a finger, upload a photo, or tap a sample. Predictions and timings update live.*
 
 ---
 
@@ -49,7 +53,10 @@ Trained only on *synthetic* renders, then tested on four sets that differ along 
 | `test_weight` | unseen **bold** strokes (600–700) | 97.13% |
 | `test_font` | unseen **serif** typeface | 95.23% |
 
-Single-image inference on the phone: **1.77 ms** (564 characters/second).
+Single-image inference: **1.77 ms** in NumPy (564 characters/second), and
+about **8 ms** per character for the JavaScript port running in the browser —
+slower than BLAS-backed NumPy, as expected for hand-written loops, but far
+more than fast enough for interactive use.
 
 ---
 

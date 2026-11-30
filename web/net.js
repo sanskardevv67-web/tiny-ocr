@@ -100,6 +100,20 @@
     return out;
   }
 
+  /* Decode weights once and cache them on the model object. Re-decoding the
+   * base64 bundle on every call costs ~100 ms -- more than the network itself. */
+  function weights(model) {
+    if (!model.__w) {
+      model.__w = {
+        W0: decode(model.data.W0), b0: decode(model.data.b0),
+        W1: decode(model.data.W1), b1: decode(model.data.b1),
+        W2: decode(model.data.W2), b2: decode(model.data.b2),
+        W3: decode(model.data.W3), b3: decode(model.data.b3),
+      };
+    }
+    return model.__w;
+  }
+
   /* input: Float32Array of length 32*32 (1 channel), ink bright on dark */
   function forward(model, input) {
     const S = 32;
@@ -108,10 +122,11 @@
     const hidden = model.shapes.b2[0];
     const nClass = model.shapes.b3[0];
 
-    const W0 = decode(model.data.W0), b0 = decode(model.data.b0);
-    const W1 = decode(model.data.W1), b1 = decode(model.data.b1);
-    const W2 = decode(model.data.W2), b2 = decode(model.data.b2);
-    const W3 = decode(model.data.W3), b3 = decode(model.data.b3);
+    const w = weights(model);
+    const W0 = w.W0, b0 = w.b0;
+    const W1 = w.W1, b1 = w.b1;
+    const W2 = w.W2, b2 = w.b2;
+    const W3 = w.W3, b3 = w.b3;
 
     let r = conv2d(input, 1, S, S, W0, b0, OC1, 3, 1);
     let a = reluInPlace(r.out);

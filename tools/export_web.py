@@ -52,7 +52,7 @@ def build_samples():
         img = render_base(glyph, FONT, 500, rng)
         if img is None:
             continue
-        img = cv2.resize(img, (64, 64), interpolation=cv2.INTER_AREA)
+        img = cv2.resize(img, (160, 160), interpolation=cv2.INTER_AREA)
         display = 255 - img  # black ink on white paper
         ok, buf = cv2.imencode(".png", display)
         if not ok:
