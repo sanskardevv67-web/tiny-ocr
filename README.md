@@ -4,6 +4,8 @@ A small neural network that reads Devanagari characters. Written from scratch in
 
 274,038 parameters, 54 classes, no PyTorch, no TensorFlow, no GPU. The convolutions, pooling, softmax and Adam optimiser are all hand-written, and I checked the gradients against numerical differentiation before trusting any of it.
 
+**Live demo:** https://sanskardevv67-web.github.io/tiny-ocr/
+
 ![The TinyOCR web interface](docs/screenshot.png)
 
 ## Why I built it
