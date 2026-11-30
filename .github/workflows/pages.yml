@@ -27,10 +27,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Pages must be enabled once in Settings -> Pages -> Source: GitHub Actions.
+      # The workflow token cannot create the Pages site itself.
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload demo
         uses: actions/upload-pages-artifact@v3
