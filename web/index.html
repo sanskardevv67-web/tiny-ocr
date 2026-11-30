@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyOCR — Devanagari recogniser</title>
+<meta name="description" content="A 274k-parameter Devanagari character recogniser running entirely in the browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>TinyOCR</h1>
+  <p class="sub">Devanagari character recognition · 274,038 parameters · runs entirely in your browser</p>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Draw a character</h2>
+      <div class="actions">
+        <button id="clear" class="btn ghost">Clear</button>
+        <label for="file" class="btn">Upload</label>
+        <input id="file" type="file" accept="image/*" hidden>
+      </div>
+    </div>
+    <div class="pad-wrap">
+      <canvas id="pad" width="320" height="320" aria-label="drawing area"></canvas>
+    </div>
+    <p class="hint" id="hint">Draw with your finger or mouse, then lift to recognise.</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Prediction</h2>
+      <span class="latency" id="latency"></span>
+    </div>
+
+    <div class="top" id="top">
+      <div class="glyph" id="top-glyph">—</div>
+      <div class="top-meta">
+        <div class="name" id="top-name">nothing yet</div>
+        <div class="conf" id="top-conf">draw something to begin</div>
+      </div>
+    </div>
+
+    <ol class="list" id="list"></ol>
+  </section>
+</main>
+
+<section class="strip-wrap">
+  <div class="panel-head">
+    <h2>Or tap a sample</h2>
+    <button id="shuffle" class="btn ghost">Shuffle</button>
+  </div>
+  <div class="strip" id="strip"></div>
+</section>
+
+<footer>
+  <span>Built from scratch: hand-written gradients in NumPy, ported to JavaScript.</span>
+  <span>No server, no network — everything runs locally.</span>
+</footer>
+
+<script src="model.js"></script>
+<script src="samples.js"></script>
+<script src="net.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
