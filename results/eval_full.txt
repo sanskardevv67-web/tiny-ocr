@@ -1,0 +1,89 @@
+
+=== test_id  (2160 samples) ===
+accuracy: 98.84%   macro-recall: 98.84%
+  weakest classes:
+    त ta     recall  95.0% (40 samples)
+    ७ 7      recall  95.0% (40 samples)
+    थ tha    recall  95.0% (40 samples)
+    य ya     recall  95.0% (40 samples)
+    औ au     recall  95.0% (40 samples)
+  most frequent confusions (true -> predicted):
+    औ au     -> ओ o          2/40 ( 5.0%)
+    थ tha    -> ध dha        2/40 ( 5.0%)
+    त ta     -> न na         2/40 ( 5.0%)
+    य ya     -> व va         2/40 ( 5.0%)
+    ब ba     -> व va         1/40 ( 2.5%)
+    द da     -> ६ 6          1/40 ( 2.5%)
+    ३ 3      -> २ 2          1/40 ( 2.5%)
+    घ gha    -> ष ssha       1/40 ( 2.5%)
+    ण nna    -> थ tha        1/40 ( 2.5%)
+    ई ii     -> ८ 8          1/40 ( 2.5%)
+    उ u      -> ह ha         1/40 ( 2.5%)
+    आ aa     -> ण nna        1/40 ( 2.5%)
+  confusion matrix -> /data/data/com.termux/files/home/MEXT-PROJECTS/tiny-ocr/model/../results/confusion_test_id.csv
+
+=== test_font  (2160 samples) ===
+accuracy: 95.23%   macro-recall: 95.23%
+  weakest classes:
+    थ tha    recall  72.5% (40 samples)
+    ९ 9      recall  82.5% (40 samples)
+    ल la     recall  87.5% (40 samples)
+    य ya     recall  87.5% (40 samples)
+    ऊ uu     recall  87.5% (40 samples)
+  most frequent confusions (true -> predicted):
+    थ tha    -> ध dha        7/40 (17.5%)
+    ९ 9      -> ऐ ai         6/40 (15.0%)
+    य ya     -> व va         5/40 (12.5%)
+    ड dda    -> इ i          4/40 (10.0%)
+    ठ ttha   -> ट tta        3/40 ( 7.5%)
+    म ma     -> ग ga         3/40 ( 7.5%)
+    द da     -> र ra         3/40 ( 7.5%)
+    प pa     -> ए e          3/40 ( 7.5%)
+    घ gha    -> ष ssha       3/40 ( 7.5%)
+    ङ nga    -> ड dda        2/40 ( 5.0%)
+    ल la     -> ज ja         2/40 ( 5.0%)
+    उ u      -> ह ha         2/40 ( 5.0%)
+  confusion matrix -> /data/data/com.termux/files/home/MEXT-PROJECTS/tiny-ocr/model/../results/confusion_test_font.csv
+
+=== test_weight  (2160 samples) ===
+accuracy: 97.13%   macro-recall: 97.13%
+  weakest classes:
+    ड dda    recall  85.0% (40 samples)
+    औ au     recall  87.5% (40 samples)
+    द da     recall  90.0% (40 samples)
+    घ gha    recall  90.0% (40 samples)
+    ऊ uu     recall  90.0% (40 samples)
+  most frequent confusions (true -> predicted):
+    ड dda    -> ङ nga        5/40 (12.5%)
+    औ au     -> आ aa         3/40 ( 7.5%)
+    घ gha    -> ष ssha       3/40 ( 7.5%)
+    य ya     -> व va         2/40 ( 5.0%)
+    ट tta    -> ड dda        2/40 ( 5.0%)
+    ऊ uu     -> क ka         2/40 ( 5.0%)
+    त ta     -> न na         2/40 ( 5.0%)
+    स sa     -> ज ja         1/40 ( 2.5%)
+    न na     -> ञ nya        1/40 ( 2.5%)
+    च cha    -> व va         1/40 ( 2.5%)
+    ६ 6      -> ष ssha       1/40 ( 2.5%)
+    औ au     -> २ 2          1/40 ( 2.5%)
+  confusion matrix -> /data/data/com.termux/files/home/MEXT-PROJECTS/tiny-ocr/model/../results/confusion_test_weight.csv
+
+=== test_clean  (2160 samples) ===
+accuracy: 100.00%   macro-recall: 100.00%
+  weakest classes:
+    अ a      recall 100.0% (40 samples)
+    ध dha    recall 100.0% (40 samples)
+    न na     recall 100.0% (40 samples)
+    प pa     recall 100.0% (40 samples)
+    फ pha    recall 100.0% (40 samples)
+  most frequent confusions (true -> predicted):
+  confusion matrix -> /data/data/com.termux/files/home/MEXT-PROJECTS/tiny-ocr/model/../results/confusion_test_clean.csv
+
+=== summary ===
+test set            n   accuracy
+test_id          2160     98.84%
+test_font        2160     95.23%
+test_weight      2160     97.13%
+test_clean       2160    100.00%
+
+summary -> /data/data/com.termux/files/home/MEXT-PROJECTS/tiny-ocr/model/../results/summary.md

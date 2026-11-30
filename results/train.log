@@ -1,0 +1,27 @@
+train: 8640 samples | val: 2160 | classes: 54 | params: 274,038
+arch: 1x32x32 -> conv16 -> pool -> conv32 -> pool -> 128 -> 54
+optimiser: Adam lr=0.001, batch=64, epochs=20
+
+epoch  1/20  loss 2.1263  train_acc 49.07%   35.8s  val_acc 81.39%  *saved
+epoch  2/20  loss 0.3615  train_acc 92.70%   40.6s  val_acc 93.80%  *saved
+epoch  3/20  loss 0.1273  train_acc 98.25%   40.4s  val_acc 96.76%  *saved
+epoch  4/20  loss 0.0536  train_acc 99.55%   40.5s  val_acc 96.94%  *saved
+epoch  5/20  loss 0.0283  train_acc 99.84%   40.4s  val_acc 98.15%  *saved
+epoch  6/20  loss 0.0148  train_acc 99.98%   40.5s  val_acc 98.70%  *saved
+epoch  7/20  loss 0.0163  train_acc 99.93%   40.4s  val_acc 98.56%
+epoch  8/20  loss 0.0086  train_acc 100.00%   40.6s  val_acc 99.12%  *saved
+epoch  9/20  loss 0.0037  train_acc 99.99%   40.7s  val_acc 99.17%  *saved
+epoch 10/20  loss 0.0015  train_acc 100.00%   42.8s  val_acc 99.31%  *saved
+epoch 11/20  loss 0.0009  train_acc 100.00%   40.1s  val_acc 99.26%
+epoch 12/20  loss 0.0007  train_acc 100.00%   41.7s  val_acc 99.40%  *saved
+epoch 13/20  loss 0.0006  train_acc 100.00%   40.3s  val_acc 99.21%
+epoch 14/20  loss 0.0006  train_acc 100.00%   40.4s  val_acc 99.26%
+epoch 15/20  loss 0.0004  train_acc 100.00%   39.6s  val_acc 99.31%
+epoch 16/20  loss 0.0004  train_acc 100.00%   39.8s  val_acc 99.21%
+epoch 17/20  loss 0.0004  train_acc 100.00%   39.8s  val_acc 99.31%
+epoch 18/20  loss 0.0003  train_acc 100.00%   39.9s  val_acc 99.26%
+epoch 19/20  loss 0.0003  train_acc 100.00%   39.8s  val_acc 99.31%
+epoch 20/20  loss 0.0002  train_acc 100.00%   39.9s  val_acc 99.21%
+
+weights -> ../results/weights.npz
+best val_acc: 99.40%  (checkpoint kept from that epoch)

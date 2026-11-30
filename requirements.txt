@@ -1,0 +1,4 @@
+# Termux-compatible stack (no GPU, no framework)
+numpy>=2.0
+opencv-python>=4.9
+Pillow>=10.0

@@ -1,0 +1,11 @@
+# datasets and checkpoints are reproducible artefacts, not source
+data/*.npz
+results/*.npz
+
+# python
+__pycache__/
+*.pyc
+
+# local captures
+*.jpg
+!doc/*.jpg
