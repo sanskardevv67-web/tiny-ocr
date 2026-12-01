@@ -114,9 +114,11 @@
     return model.__w;
   }
 
-  /* input: Float32Array of length 32*32 (1 channel), ink bright on dark */
+  /* input: Float32Array of length S*S (1 channel), ink bright on dark.
+   * S is derived from the input, not hardcoded, so one forward pass serves
+   * every script and any future input resolution. */
   function forward(model, input) {
-    const S = 32;
+    const S = Math.round(Math.sqrt(input.length));
     const OC1 = model.shapes.b0[0];
     const OC2 = model.shapes.b1[0];
     const hidden = model.shapes.b2[0];

@@ -3,6 +3,9 @@
  *   python3 tools/export_verify.py 200 /tmp/verify.json
  *   node tools/verify_web.js /tmp/verify.json
  *
+ *   # second script: pass its bundle and global name
+ *   node tools/verify_web.js /tmp/verify_kana.json model-kana.js TINYOCR_MODEL_KANA
+ *
  * Exits non-zero if the port disagrees with NumPy.
  */
 "use strict";
@@ -11,11 +14,13 @@ const fs = require("fs");
 const path = require("path");
 
 require(path.join(__dirname, "..", "web", "net.js"));
-require(path.join(__dirname, "..", "web", "model.js"));
+const modelFile = process.argv[3] || "model.js";
+const modelVar = process.argv[4] || "TINYOCR_MODEL";
+require(path.join(__dirname, "..", "web", modelFile));
 
 const payload = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const net = globalThis.TinyOCR;
-const model = globalThis.TINYOCR_MODEL;
+const model = globalThis[modelVar];
 
 const n = payload.inputs.length;
 let agree = 0;

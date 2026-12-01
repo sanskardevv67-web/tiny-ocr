@@ -15,7 +15,7 @@ ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(ROOT, "model"))
 sys.path.insert(0, os.path.join(ROOT, "data"))
 from net import SmallCNN          # noqa: E402
-from make_dataset import CLASSES  # noqa: E402
+import classes                    # noqa: E402
 
 
 def b64(arr):
@@ -28,12 +28,15 @@ def main():
     out = sys.argv[2] if len(sys.argv) > 2 else "/tmp/verify.json"
     data = sys.argv[3] if len(sys.argv) > 3 else os.path.join(
         ROOT, "data", "test_font.npz")
+    script = sys.argv[4] if len(sys.argv) > 4 else classes.DEFAULT_SCRIPT
 
     z = np.load(data)
     X, y = z["X"][:n].astype(np.float32), z["y"][:n]
 
-    net = SmallCNN(n_classes=len(CLASSES))
-    net.load(os.path.join(ROOT, "results", "weights.npz"))
+    cfg = classes.get(script)
+    results = "results" if script == classes.DEFAULT_SCRIPT else "results_" + script
+    net = SmallCNN(n_classes=len(cfg["classes"]))
+    net.load(os.path.join(ROOT, results, "weights.npz"))
 
     inputs, probs = [], []
     for i in range(len(X)):

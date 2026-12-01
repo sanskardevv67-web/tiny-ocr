@@ -1,6 +1,6 @@
 # datasets and checkpoints are reproducible artefacts, not source
 data/*.npz
-results/*.npz
+results*/*.npz
 
 # python
 __pycache__/

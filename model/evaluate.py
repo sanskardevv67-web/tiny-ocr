@@ -16,10 +16,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))
 from net import SmallCNN
-from make_dataset import CLASSES
-
-NAMES = [name for _, name in CLASSES]
-GLYPHS = [g for g, _ in CLASSES]
+import classes
 
 
 def load(path):
@@ -63,9 +60,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--weights", required=True)
     ap.add_argument("--data", nargs="+", required=True)
+    ap.add_argument("--script", choices=sorted(classes.SCRIPTS),
+                    default=classes.DEFAULT_SCRIPT)
     ap.add_argument("--out", default=os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "..", "results"))
     args = ap.parse_args()
+
+    CLASSES = classes.get(args.script)["classes"]
+    NAMES = [name for _, name in CLASSES]
+    GLYPHS = [g for g, _ in CLASSES]
 
     net = SmallCNN(n_classes=len(CLASSES))
     net.load(args.weights)

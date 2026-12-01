@@ -20,11 +20,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "model"))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))
 from net import SmallCNN
-from make_dataset import CLASSES
+import classes
 
 IMG = 32
-NAMES = [name for _, name in CLASSES]
-GLYPHS = [g for g, _ in CLASSES]
 
 
 def preprocess(path):
@@ -64,11 +62,17 @@ def softmax(z):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--weights", required=True)
+    ap.add_argument("--script", choices=sorted(classes.SCRIPTS),
+                    default=classes.DEFAULT_SCRIPT)
     ap.add_argument("--image", default=None)
     ap.add_argument("--topk", type=int, default=3)
     ap.add_argument("--benchmark", action="store_true")
     ap.add_argument("--n", type=int, default=100)
     args = ap.parse_args()
+
+    CLASSES = classes.get(args.script)["classes"]
+    NAMES = [name for _, name in CLASSES]
+    GLYPHS = [g for g, _ in CLASSES]
 
     net = SmallCNN(n_classes=len(CLASSES))
     net.load(args.weights)

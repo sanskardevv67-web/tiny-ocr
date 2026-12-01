@@ -11,10 +11,12 @@ mask a real bug. With float64 the agreement should be ~1e-9.
 Run:  python3 gradcheck.py
 """
 
+import os
 import sys
 import numpy as np
 
-sys.path.insert(0, "../model")
+sys.path.insert(0, os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "model"))
 import layers
 layers.DTYPE = np.float64  # check gradients at high precision
 
