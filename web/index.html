@@ -3,66 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TinyOCR — Devanagari recogniser</title>
-<meta name="description" content="A 274k-parameter Devanagari character recogniser running entirely in the browser.">
+<title>TinyOCR — Devanagari and kana recogniser</title>
+<meta name="description" content="Hand-written NumPy CNNs recognising Devanagari and Japanese kana, running entirely in the browser with no framework and no server.">
+<meta name="theme-color" content="#f3eee3">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-script="devanagari">
 
-<header>
-  <h1>TinyOCR</h1>
-  <p class="sub">Devanagari character recognition · 274,038 parameters · runs entirely in your browser</p>
+<header class="masthead">
+  <div class="brand">
+    <h1 class="wordmark">TinyOCR
+      <svg class="rule" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M2 8 C 40 3, 70 9, 104 6 S 168 3, 198 7" />
+      </svg>
+    </h1>
+    <p class="tagline">Character recognition, entirely in your browser. No framework, no server.</p>
+  </div>
+  <div class="status" id="status" aria-live="polite">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="status-text">ready</span>
+  </div>
 </header>
 
-<main>
-  <section class="panel">
+<nav class="tabs" id="tabs" role="tablist" aria-label="Recogniser"></nav>
+
+<main class="workspace">
+  <section class="panel pad-panel" aria-labelledby="draw-h">
     <div class="panel-head">
-      <h2>Draw a character</h2>
+      <h2 id="draw-h">Draw a character</h2>
       <div class="actions">
+        <button id="undo" class="btn ghost" aria-label="Undo last stroke">Undo</button>
         <button id="clear" class="btn ghost">Clear</button>
         <label for="file" class="btn">Upload</label>
         <input id="file" type="file" accept="image/*" hidden>
       </div>
     </div>
+
     <div class="pad-wrap">
-      <canvas id="pad" width="320" height="320" aria-label="drawing area"></canvas>
+      <canvas id="pad" width="320" height="320" aria-label="Drawing area. Draw a single character."></canvas>
     </div>
-    <p class="hint" id="hint">Draw with your finger or mouse, then lift to recognise.</p>
+
+    <div class="pad-foot">
+      <p class="hint" id="hint">Draw one character, then lift.</p>
+      <button id="recognise" class="btn solid">Recognise</button>
+    </div>
   </section>
 
-  <section class="panel">
+  <section class="panel pred-panel" aria-labelledby="pred-h">
     <div class="panel-head">
-      <h2>Prediction</h2>
+      <h2 id="pred-h">Prediction</h2>
       <span class="latency" id="latency"></span>
     </div>
 
-    <div class="top" id="top">
+    <div class="top empty" id="top">
       <div class="glyph" id="top-glyph">—</div>
       <div class="top-meta">
         <div class="name" id="top-name">nothing yet</div>
-        <div class="conf" id="top-conf">draw something to begin</div>
+        <div class="conf" id="top-conf">the canvas is patient</div>
       </div>
     </div>
 
     <ol class="list" id="list"></ol>
+
+    <details class="info" id="info">
+      <summary>Model details</summary>
+      <dl class="info-grid" id="info-grid"></dl>
+    </details>
   </section>
 </main>
 
-<section class="strip-wrap">
-  <div class="panel-head">
-    <h2>Or tap a sample</h2>
-    <button id="shuffle" class="btn ghost">Shuffle</button>
+<section class="gallery" aria-labelledby="gal-h">
+  <div class="gallery-head">
+    <h2 id="gal-h">Character samples</h2>
+    <div class="filters" id="filters" hidden>
+      <button type="button" class="fbtn on" data-filter="all">All</button>
+      <button type="button" class="fbtn" data-filter="hira">Hiragana</button>
+      <button type="button" class="fbtn" data-filter="kata">Katakana</button>
+    </div>
+    <button id="shuffle" class="btn ghost small">Shuffle</button>
   </div>
   <div class="strip" id="strip"></div>
 </section>
 
-<footer>
-  <span>Built from scratch: hand-written gradients in NumPy, ported to JavaScript.</span>
-  <span>No server, no network — everything runs locally.</span>
+<footer class="colophon">
+  <span>Gradients derived by hand, checked against finite differences, ported to JavaScript.</span>
+  <span class="note">no network calls — it works (probably)</span>
 </footer>
 
+<!-- Devanagari is loaded eagerly: it is the default tab and the first paint. -->
 <script src="model.js"></script>
 <script src="samples.js"></script>
+
+<!-- Registry. Adding a script means exporting its bundle and adding an entry
+     here -- app.js builds the tabs from this list and lazy-loads anything
+     whose global is not already present. -->
+<script>
+window.TINYOCR_SCRIPTS = [
+  {
+    id: "devanagari",
+    label: "Devanagari",
+    sample: "क ख ग",
+    model: "TINYOCR_MODEL",
+    samples: "TINYOCR_SAMPLES",
+    files: []
+  },
+  {
+    id: "kana",
+    label: "Japanese Kana",
+    sample: "あ ア",
+    model: "TINYOCR_MODEL_KANA",
+    samples: "TINYOCR_SAMPLES_KANA",
+    files: ["model-kana.js", "samples-kana.js"]
+  }
+];
+</script>
+
 <script src="net.js"></script>
 <script src="app.js"></script>
 </body>
